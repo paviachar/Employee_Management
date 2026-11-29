@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View Employees | Employee Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f6fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #173b63;
+            padding: 15px 25px;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: bold;
+        }
+
+        .main-container {
+            margin-top: 35px;
+            margin-bottom: 40px;
+        }
+
+        .employee-card {
+            background: white;
+            border: none;
+            border-radius: 13px;
+            box-shadow: 0 5px 22px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .card-heading {
+            background: #173b63;
+            color: white;
+            padding: 22px;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .table thead th {
+            background: #173b63;
+            color: white;
+            white-space: nowrap;
+            padding: 14px;
+        }
+
+        .table td {
+            vertical-align: middle;
+            padding: 13px;
+        }
+
+        .btn-primary {
+            background: #173b63;
+            border-color: #173b63;
+        }
+
+        .btn-primary:hover {
+            background: #245887;
+            border-color: #245887;
+        }
+
+        .summary-card {
+            background: #eaf1fb;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .summary-number {
+            font-size: 27px;
+            font-weight: bold;
+            color: #173b63;
+        }
+
+        @media (max-width: 576px) {
+            .card-body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="bi bi-people-fill me-2"></i>
+                Employee Management System
+            </a>
+
+            <div class="d-flex gap-2">
+                <a href="dashboard.html" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-house me-1"></i>
+                    Dashboard
+                </a>
+
+                <form id="logoutForm" action="/logout" method="post">
+                    <input type="hidden" name="_csrf" id="logoutCsrf">
+
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        <i class="bi bi-box-arrow-right me-1"></i>
+                        Logout
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="container main-container">
+
+        <div class="card employee-card">
+
+            <!-- Heading -->
+            <div class="card-heading">
+
+                <h3>
+                    <i class="bi bi-people-fill me-2"></i>
+                    All Employee Records
+                </h3>
+
+                <p class="mb-0">
+                    View all employees registered in the system.
+                </p>
+
+            </div>
+
+            <div class="card-body">
+
+                <!-- Employee Count -->
+                <div class="summary-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h6 class="text-secondary mb-1">
+                            Total Employees
+                        </h6>
+
+                        <div class="summary-number" id="totalEmployees">
+                            0
+                        </div>
+                    </div>
+
+                    <i class="bi bi-person-lines-fill"
+                       style="font-size: 38px; color: #173b63;">
+                    </i>
+
+                </div>
+
+                <!-- Messages -->
+                <div id="messageBox" aria-live="polite"></div>
+
+                <!-- Loading Indicator -->
+                <div id="loadingBox" class="text-center py-4">
+
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+
+                    <p class="mt-2 text-secondary">
+                        Loading employee records...
+                    </p>
+
+                </div>
+
+                <!-- Employee Table -->
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-striped table-hover"
+                           id="employeeTable"
+                           style="display: none;">
+
+                        <thead>
+                            <tr>
+                                <th>Employee Number</th>
+                                <th>Employee Name</th>
+                                <th>Date of Joining</th>
+                                <th>Gender</th>
+                                <th>Basic Salary</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employeeTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- No Records -->
+                <div id="emptyMessage" class="alert alert-info text-center"
+                     style="display: none;">
+
+                    <i class="bi bi-info-circle me-2"></i>
+                    No employee records are available.
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button class="btn btn-primary"
+                            id="refreshBtn"
+                            type="button">
+
+                        <i class="bi bi-arrow-clockwise me-1"></i>
+                        Refresh Records
+
+                    </button>
+
+                    <a href="dashboard.html" class="btn btn-secondary">
+
+                        <i class="bi bi-arrow-left me-1"></i>
+                        Back to Dashboard
+
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+
+        const API = "/api/v1/employees";
+
+        const table = document.getElementById("employeeTable");
+        const tableBody = document.getElementById("employeeTableBody");
+
+        const loadingBox = document.getElementById("loadingBox");
+        const emptyMessage = document.getElementById("emptyMessage");
+        const messageBox = document.getElementById("messageBox");
+
+        const totalEmployees = document.getElementById("totalEmployees");
+
+        // Display messages
+        function showMessage(message, type) {
+
+            messageBox.innerHTML = "";
+
+            const alert = document.createElement("div");
+
+            alert.className = "alert alert-" + type;
+            alert.textContent = message;
+
+            messageBox.appendChild(alert);
+        }
+
+        // Add table cell safely
+        function addCell(row, value) {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+        }
+
+        // Display employee records
+        function displayEmployees(employees) {
+
+            tableBody.innerHTML = "";
+
+            totalEmployees.textContent = employees.length;
+
+            if (!employees || employees.length === 0) {
+
+                table.style.display = "none";
+                emptyMessage.style.display = "block";
+
+                return;
+            }
+
+            emptyMessage.style.display = "none";
+            table.style.display = "table";
+
+            employees.forEach(employee => {
+
+                const row = document.createElement("tr");
+
+                addCell(row, employee.empNo);
+                addCell(row, employee.empName);
+                addCell(row, employee.doj);
+                addCell(row, employee.gender);
+
+                const salary = Number(employee.bsalary);
+
+                addCell(
+                    row,
+                    Number.isFinite(salary) ? salary.toFixed(2) : employee.bsalary
+                );
+
+                tableBody.appendChild(row);
+
+            });
+        }
+
+        // Load all employee records
+        async function loadEmployees() {
+
+            loadingBox.style.display = "block";
+            table.style.display = "none";
+            emptyMessage.style.display = "none";
+
+            messageBox.innerHTML = "";
+            totalEmployees.textContent = "Loading...";
+
+            try {
+
+                const response = await fetch(API, {
+                    method: "GET",
+                    credentials: "same-origin",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+
+                if (response.redirected ||
+                    !response.headers.get("content-type")?.includes("application/json")) {
+
+                    window.location.href = "/login.html";
+                    return;
+                }
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Unable to retrieve employee records."
+                    );
+                }
+
+                const employees = await response.json();
+
+                displayEmployees(employees);
+
+            } catch (error) {
+
+                totalEmployees.textContent = "--";
+
+                showMessage(error.message, "danger");
+
+            } finally {
+
+                loadingBox.style.display = "none";
+            }
+        }
+
+        // Load CSRF token for logout
+        async function loadLogoutToken() {
+
+            try {
+
+                const response = await fetch("/api/csrf", {
+                    credentials: "same-origin"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Unable to load security token.");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("logoutCsrf").value =
+                    data.token;
+
+            } catch (error) {
+
+                showMessage(error.message, "danger");
+            }
+        }
+
+        // Refresh employees
+        document.getElementById("refreshBtn")
+            .addEventListener("click", loadEmployees);
+
+        // Load records when the page opens
+        loadEmployees();
+
+        loadLogoutToken();
+
+    </script>
+
+</body>
+</html>

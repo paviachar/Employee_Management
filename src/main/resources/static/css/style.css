@@ -1,0 +1,89 @@
+
+/* General Page Styling */
+body {
+    background-color: #f4f7fb;
+    font-family: Arial, sans-serif;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #173b63;
+    padding: 15px;
+}
+
+.navbar-brand {
+    font-size: 22px;
+    color: white;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-header {
+    background-color: white;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.card-header h4 {
+    margin: 0;
+    color: #173b63;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* Form Styling */
+.form-label {
+    font-weight: bold;
+    color: #333;
+}
+
+.form-control,
+.form-select {
+    border-radius: 6px;
+}
+
+/* Button Styling */
+.btn {
+    border-radius: 6px;
+}
+
+/* Employee Table */
+.table {
+    background-color: white;
+}
+
+.table thead th {
+    background-color: #173b63;
+    color: white;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Action Buttons */
+.action-btn {
+    margin: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .card-header h4 {
+        font-size: 16px;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+}
