@@ -140,3 +140,24 @@ http://localhost:8081/login.html
 | Employee Reports | Generate employee-related reports |
 
 
+Admin Login Page
+
+
+
+Add Employee Page
+
+
+
+Admin Dashboard
+
+
+
+Delete Employee Page
+
+
+
+Employee Not Found
+
+
+
+Employee Reports Dashboard
