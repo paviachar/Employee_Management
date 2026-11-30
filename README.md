@@ -158,6 +158,7 @@ Delete Employee Page https://github.com/paviachar/Employee_Management/blob/main/
 https://github.com/paviachar/Employee_Management/blob/main/DELETE(1).png
 
 Update Employee Page   https://github.com/paviachar/Employee_Management/blob/main/Update%20.png
+https://github.com/paviachar/Employee_Management/blob/main/UPDATE%20NAEMPLOYEE.png
 
 
 Employee Reports Dashboard
