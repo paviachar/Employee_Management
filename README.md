@@ -161,4 +161,5 @@ Update Employee Page   https://github.com/paviachar/Employee_Management/blob/mai
 https://github.com/paviachar/Employee_Management/blob/main/UPDATE%20NAEMPLOYEE.png
 
 
-Employee Reports Dashboard
+Employee Reports Dashboard   
+https://github.com/paviachar/Employee_Management/blob/main/REPORTS.png
