@@ -140,7 +140,8 @@ http://localhost:8081/login.html
 | Employee Reports | Generate employee-related reports |
 
 
-Admin Login Page
+Admin Login Page 
+https://github.com/paviachar/Employee_Management/blob/main/Admin(LOGIN).png
 
 
 
