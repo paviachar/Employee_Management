@@ -153,7 +153,7 @@ Add Employee Page https://github.com/paviachar/Employee_Management/blob/main/Add
 
 
 
-Delete Employee Page
+Delete Employee Page https://github.com/paviachar/Employee_Management/blob/main/DELETE.png
 
 
 
