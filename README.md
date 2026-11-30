@@ -165,3 +165,4 @@ Employee Reports Dashboard
 https://github.com/paviachar/Employee_Management/blob/main/REPORTS.png
 https://github.com/paviachar/Employee_Management/blob/main/SEARCH(P).png
 https://github.com/paviachar/Employee_Management/blob/main/SEARCH(E).png
+https://github.com/paviachar/Employee_Management/blob/main/SEARCH(S).png
