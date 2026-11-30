@@ -163,3 +163,4 @@ https://github.com/paviachar/Employee_Management/blob/main/UPDATE%20NAEMPLOYEE.p
 
 Employee Reports Dashboard   
 https://github.com/paviachar/Employee_Management/blob/main/REPORTS.png
+https://github.com/paviachar/Employee_Management/blob/main/SEARCH(P).png
