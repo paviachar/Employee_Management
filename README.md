@@ -143,6 +143,7 @@ http://localhost:8081/login.html
 Admin Login Page 
 https://github.com/paviachar/Employee_Management/blob/main/Admin(LOGIN).png
 
+https://github.com/paviachar/Employee_Management/blob/main/EMS%20DASHBOARD.png
 
 
 Add Employee Page
