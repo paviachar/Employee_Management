@@ -148,7 +148,7 @@ https://github.com/paviachar/Employee_Management/blob/main/EMS%20DASHBOARD.png
 
 Add Employee Page
 
-
+https://github.com/paviachar/Employee_Management/blob/main/Adding%20EMS.png
 
 Admin Dashboard
 
