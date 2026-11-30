@@ -155,9 +155,7 @@ Add Employee Page https://github.com/paviachar/Employee_Management/blob/main/Add
 
 Delete Employee Page https://github.com/paviachar/Employee_Management/blob/main/DELETE.png
 
-
-
-Employee Not Found
+https://github.com/paviachar/Employee_Management/blob/main/DELETE(1).png
 
 
 
