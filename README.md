@@ -139,6 +139,8 @@ http://localhost:8081/login.html
 | Delete Employee | Delete employee records |
 | Employee Reports | Generate employee-related reports |
 
+LIVE DEMO LINK :https://employeemanagement-production-eb886282.up.railway.app/dashboard.html
+
 <img width="862" height="830" alt="Admin(LOGIN)" src="https://github.com/user-attachments/assets/03468d3d-c60e-410c-82d3-135832c18bc6" />
 <img width="1902" height="895" alt="EMS DASHBOARD" src="https://github.com/user-attachments/assets/6cb1e2c3-b6ba-4b9f-8c2a-72421179eb4f" />
 
