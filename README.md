@@ -139,30 +139,4 @@ http://localhost:8081/login.html
 | Delete Employee | Delete employee records |
 | Employee Reports | Generate employee-related reports |
 
-
-Admin Login Page 
-https://github.com/paviachar/Employee_Management/blob/main/Admin(LOGIN).png
-
-
-
-Admin Dashboard
-https://github.com/paviachar/Employee_Management/blob/main/EMS%20DASHBOARD.png
-
-
-Add Employee Page https://github.com/paviachar/Employee_Management/blob/main/Adding%20EMS.png
-
-
-
-Delete Employee Page https://github.com/paviachar/Employee_Management/blob/main/DELETE.png
-
-https://github.com/paviachar/Employee_Management/blob/main/DELETE(1).png
-
-Update Employee Page   https://github.com/paviachar/Employee_Management/blob/main/Update%20.png
-https://github.com/paviachar/Employee_Management/blob/main/UPDATE%20NAEMPLOYEE.png
-
-
-Employee Reports Dashboard   
-https://github.com/paviachar/Employee_Management/blob/main/REPORTS.png
-https://github.com/paviachar/Employee_Management/blob/main/SEARCH(P).png
-https://github.com/paviachar/Employee_Management/blob/main/SEARCH(E).png
-https://github.com/paviachar/Employee_Management/blob/main/SEARCH(S).png
+<img width="862" height="830" alt="Admin(LOGIN)" src="https://github.com/user-attachments/assets/03468d3d-c60e-410c-82d3-135832c18bc6" />
