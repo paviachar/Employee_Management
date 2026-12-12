@@ -127,6 +127,23 @@ http://localhost:8081/
 http://localhost:8081/login.html
 ```
 
+
+HTTP Method	Endpoint	Description
+POST	/login	Admin Login
+GET	/	Dashboard
+POST	/api/v1/employees	Add Employee
+GET	/api/v1/employees	View All Employees
+GET	/api/v1/employees/{id}	View Employee by ID
+PUT	/api/v1/employees/{id}	Update Employee
+DELETE	/api/v1/employees/{id}	Delete Employee
+GET	/api/v1/employees/search?name={name}	Search Employee by Name
+GET	/api/v1/employees/prefix?prefix={prefix}	Search by Name Prefix
+GET	/api/v1/employees/experience?years={years}	Search by Experience
+GET	/api/v1/employees/salary?min={min}&max={max}	Search by Salary Range
+POST	/logout	Admin Logout
+
+
+
 ## Application Modules
 
 | Module | Description |
